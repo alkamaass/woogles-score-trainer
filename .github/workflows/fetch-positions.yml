@@ -1,1 +1,31 @@
+name: Refresh BestBot positions
 
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch and merge new BestBot positions
+        run: node scripts/fetch-bestbot-positions.mjs
+      - name: Commit new positions
+        run: |
+          if git diff --quiet -- public/bestbot-positions.json; then
+            echo "No new positions"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/bestbot-positions.json
+          git commit -m "Refresh BestBot positions"
+          git push
