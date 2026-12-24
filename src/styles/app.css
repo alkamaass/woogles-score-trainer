@@ -17,7 +17,11 @@
   --tile-last-bg: #f4b000;
   --tile-last-text: #414141;
 
-  --tile-size: 44px;
+  /* Fit board + controls inside the viewport at 100% zoom; cap at the original 44px on tall screens */
+  --tile-size: clamp(16px, min(calc((100vh - 205px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
+  :has(.settings-panel) {
+    --tile-size: clamp(14px, min(calc((100vh - 275px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
+  }
   --board-size: calc(var(--tile-size) * 15);
   --gap: 1px;
 
@@ -36,7 +40,7 @@ button, input { font: inherit; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 16px 32px;
+  padding: 8px 12px;
 }
 
 .main {
@@ -60,17 +64,17 @@ button, input { font: inherit; }
   display: grid;
   grid-template-columns: repeat(15, var(--tile-size));
   gap: var(--gap);
-  margin-left: 28px;
+  margin-left: 24px;
   margin-bottom: 2px;
   width: calc(var(--board-size) + (14 * var(--gap)));
 }
 .coord-labels span {
   text-align: center;
-  font-size: 14px;
+  font-size: clamp(9px, calc(var(--tile-size) * 0.3), 13px);
   font-weight: 400;
   color: #bfbfbf;
   font-family: 'Mulish', sans-serif;
-  line-height: 22px;
+  line-height: calc(var(--tile-size) * 0.5);
   user-select: none;
 }
 
@@ -82,7 +86,7 @@ button, input { font: inherit; }
   display: grid;
   grid-template-rows: repeat(15, var(--tile-size));
   gap: var(--gap);
-  width: 28px;
+  width: 24px;
   margin-right: 0;
   padding-top: 0;
 }
@@ -90,8 +94,8 @@ button, input { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-right: 6px;
-  font-size: 14px;
+  padding-right: 5px;
+  font-size: clamp(9px, calc(var(--tile-size) * 0.3), 13px);
   font-weight: 400;
   color: #bfbfbf;
   font-family: 'Mulish', sans-serif;
@@ -131,9 +135,9 @@ button, input { font: inherit; }
 .bonus-label {
   text-align: center;
   font-family: 'Mulish', sans-serif;
-  font-size: 10px;
+  font-size: min(10px, calc(var(--tile-size) * 0.3));
   font-weight: 800;
-  max-width: 30px;
+  max-width: min(30px, calc(var(--tile-size) * 0.95));
   position: absolute;
   line-height: 1em;
   padding: 0 0 1px;
@@ -161,7 +165,7 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 
 .star {
   color: #6b2125;
-  font-size: 20px;
+  font-size: calc(var(--tile-size) * 0.45);
   line-height: 1;
   margin-top: -2px;
   user-select: none;
@@ -209,9 +213,9 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 }
 .tile .point-value {
   position: absolute;
-  bottom: 5px;
+  bottom: calc(var(--tile-size) * 0.1);
   right: 0.05em;
-  padding: 7px 3px;
+  padding: calc(var(--tile-size) * 0.15) 2px;
   line-height: 0;
   margin: 0;
   letter-spacing: -0.13em;
@@ -219,13 +223,6 @@ body.show-bonus-labels .board-space:hover .bonus-label {
   font-weight: 600;
   color: #ffffff;
   pointer-events: none;
-}
-
-@media (max-width: 760px) {
-  .tile .point-value {
-    padding: 3px 2px;
-    font-size: calc(var(--tile-size) * 0.68 / 3.1);
-  }
 }
 
 /* Blank tile: circle behind rune (Woogles style) */
@@ -260,19 +257,19 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 
 /* Controls below board */
 .controls {
-  margin-top: 18px;
+  margin-top: 10px;
   width: min(720px, calc(var(--board-size) + 30px));
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .stats-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 10px 14px;
+  gap: 12px;
+  padding: 6px 12px;
   background: #fff;
   border: 1px solid #d9d9d9;
   border-radius: 8px;
@@ -281,34 +278,34 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 .counters {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
 }
 .counter {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 6px;
 }
 .counter .label {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   color: #707070;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 .counter .num {
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 800;
   color: #414141;
   line-height: 1;
-  min-width: 24px;
+  min-width: 20px;
 }
 .counter.best .num { color: #6b5a3a; }
 .counter.time .num {
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 700;
   color: #666;
   font-variant-numeric: tabular-nums;
-  min-width: 56px;
+  min-width: 50px;
 }
 
 .settings-area {
@@ -329,13 +326,13 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 .lex-switch button {
   border: 0;
   background: transparent;
-  padding: 8px 14px;
+  padding: 5px 12px;
   border-radius: 4px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   color: #777;
   cursor: pointer;
-  min-width: 62px;
+  min-width: 54px;
   font-family: 'Mulish', sans-serif;
 }
 .lex-switch button.active {
@@ -349,11 +346,11 @@ body.show-bonus-labels .board-space:hover .bonus-label {
   border: 1px solid #d0d0d0;
   background: #fff;
   color: #666;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 17px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -370,10 +367,11 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 .answer-input {
   flex: 1;
   min-width: 0;
-  font-size: 42px;
+  font-size: 30px;
+  line-height: 1.1;
   font-weight: 800;
   font-family: 'Mulish', sans-serif;
-  padding: 14px 18px;
+  padding: 7px 16px;
   border: 2px solid #bfbfbf;
   border-radius: 8px;
   background: #fff;
@@ -390,13 +388,13 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 .answer-input.bad { border-color: #d35f5f; background: #fff8f8; }
 
 .submit-btn {
-  min-width: 120px;
-  padding: 0 26px;
+  min-width: 110px;
+  padding: 0 20px;
   border: 0;
   border-radius: 8px;
   background: #11659e;
   color: #fff;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
   font-family: 'Mulish', sans-serif;
   cursor: pointer;
@@ -405,31 +403,31 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 .submit-btn:active { transform: translateY(1px); }
 
 .feedback {
-  min-height: 26px;
+  min-height: 20px;
   text-align: center;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
 }
 .feedback.ok { color: #2f8a4e; }
 .feedback.bad { color: #c84545; }
 .feedback .detail {
   display: block;
-  margin-top: 4px;
-  font-size: 14px;
+  margin-top: 2px;
+  font-size: 13px;
   font-weight: 500;
   color: #666;
 }
 
 .settings-panel {
   display: flex;
-  gap: 14px 24px;
+  gap: 8px 20px;
   flex-wrap: wrap;
   align-items: center;
-  padding: 10px 14px;
+  padding: 8px 12px;
   background: #fbfbfb;
   border: 1px solid #d9d9d9;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 13px;
   color: #555;
 }
 .settings-panel label {
@@ -456,35 +454,23 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 }
 .small-btn:hover { background: #f5f5f5; }
 
-.hint {
-  text-align: center;
-  font-size: 13px;
-  color: #b5b5b5;
-}
-.hint kbd {
-  font-family: 'Mulish', sans-serif;
-  font-size: 12px;
-  background: #f3f3f3;
-  border: 1px solid #ccc;
-  border-bottom-width: 2px;
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-
-/* Responsive */
-@media (max-width: 760px) {
-  :root { --tile-size: min(6.1vw, 34px); }
-  .coord-labels { margin-left: 22px; }
-  .coord-labels span, .coord-labels-vert span { font-size: 11px; }
-  .coord-labels-vert { width: 22px; }
-  .bonus-label { font-size: 5px; letter-spacing: 0; }
+/* Responsive: only stack controls on very narrow screens */
+@media (max-width: 520px) {
+  :root {
+    --tile-size: clamp(14px, min(calc((100vh - 285px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
+    :has(.settings-panel) {
+      --tile-size: clamp(12px, min(calc((100vh - 355px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
+    }
+  }
+  .coord-labels { margin-left: 20px; }
+  .coord-labels-vert { width: 20px; }
+  .bonus-label { letter-spacing: 0; }
   .tile .rune { font-size: calc(var(--tile-size) * 0.62); margin-top: 1px; }
-  .tile .point-value { font-size: calc(var(--tile-size) * 0.24); right: 2px; bottom: 1px; }
-  .star { font-size: 14px; }
+  .tile .point-value { font-size: calc(var(--tile-size) * 0.24); right: 2px; }
   .stats-bar { flex-direction: column; align-items: stretch; }
   .settings-area { justify-content: space-between; }
   .answer-row { flex-direction: column; }
-  .answer-input { font-size: 34px; }
-  .submit-btn { min-height: 52px; }
+  .answer-input { font-size: 26px; }
+  .submit-btn { min-height: 42px; }
   .controls { width: min(96vw, 720px); }
 }
