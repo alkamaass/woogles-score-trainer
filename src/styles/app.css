@@ -18,9 +18,9 @@
   --tile-last-text: #414141;
 
   /* Fit board + controls inside the viewport at 100% zoom; cap at the original 44px on tall screens */
-  --tile-size: clamp(16px, min(calc((100vh - 205px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
+  --tile-size: clamp(16px, min(calc((100vh - 225px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
   :has(.settings-panel) {
-    --tile-size: clamp(14px, min(calc((100vh - 275px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
+    --tile-size: clamp(14px, min(calc((100vh - 300px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
   }
   --board-size: calc(var(--tile-size) * 15);
   --gap: 1px;
@@ -457,9 +457,9 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 /* Responsive: only stack controls on very narrow screens */
 @media (max-width: 520px) {
   :root {
-    --tile-size: clamp(14px, min(calc((100vh - 285px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
+    --tile-size: clamp(14px, min(calc((100vh - 310px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
     :has(.settings-panel) {
-      --tile-size: clamp(12px, min(calc((100vh - 355px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
+      --tile-size: clamp(12px, min(calc((100vh - 385px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
     }
   }
   .coord-labels { margin-left: 20px; }
