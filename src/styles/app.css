@@ -218,11 +218,11 @@ body.show-bonus-labels .board-space:hover .bonus-label {
   position: absolute;
   bottom: calc(var(--tile-size) * 0.1);
   right: 0.05em;
-  padding: calc(var(--tile-size) * 0.15) calc(2 * var(--u));
+  padding: min(calc(var(--tile-size) * 0.15), 5px) calc(2 * var(--u));
   line-height: 0;
   margin: 0;
   letter-spacing: -0.13em;
-  font-size: calc(var(--tile-size) * 0.68 / 2.8);
+  font-size: min(calc(var(--tile-size) * 0.68 / 2.8), 10px);
   font-weight: 600;
   color: #ffffff;
   pointer-events: none;
@@ -272,7 +272,7 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 .tiles.show-bonus-overlay .tile.on-4LS:not(.tentative) .point-value,
 .tiles.show-bonus-overlay .tile.on-3LS:not(.tentative) .point-value,
 .tiles.show-bonus-overlay .tile.on-2LS:not(.tentative) .point-value {
-  bottom: calc(var(--tile-size) * 0.16);
+  bottom: calc(var(--tile-size) * 0.1 - var(--bonus-border));
 }
 
 /* Controls below board */
