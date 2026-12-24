@@ -19,15 +19,15 @@
 
   /* Fit board + controls inside the viewport at 100% zoom; cap at the original 44px on tall screens */
   --tile-size: clamp(16px, min(calc((100vh - 225px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
-  :has(.settings-panel) {
-    --tile-size: clamp(14px, min(calc((100vh - 300px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
-  }
   --board-size: calc(var(--tile-size) * 15);
   --gap: 1px;
 
   font-family: 'Mulish', sans-serif;
   color: var(--text);
   background: #282828;
+}
+:root:has(.settings-panel) {
+  --tile-size: clamp(14px, min(calc((100vh - 315px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
 }
 
 * { box-sizing: border-box; }
@@ -419,6 +419,8 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 }
 
 .settings-panel {
+  width: min(720px, calc(100vw - 40px));
+  align-self: center;
   display: flex;
   gap: 8px 20px;
   flex-wrap: wrap;
@@ -458,9 +460,9 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 @media (max-width: 520px) {
   :root {
     --tile-size: clamp(14px, min(calc((100vh - 310px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
-    :has(.settings-panel) {
-      --tile-size: clamp(12px, min(calc((100vh - 385px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
-    }
+  }
+  :root:has(.settings-panel) {
+    --tile-size: clamp(12px, min(calc((100vh - 455px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
   }
   .coord-labels { margin-left: 20px; }
   .coord-labels-vert { width: 20px; }
