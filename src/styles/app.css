@@ -27,7 +27,7 @@
   background: #282828;
 }
 :root:has(.settings-panel) {
-  --tile-size: clamp(14px, min(calc((100vh - 315px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
+  --tile-size: clamp(14px, min(calc((100vh - 340px) / 15.6), calc((100vw - 68px) / 15.6)), 44px);
 }
 
 * { box-sizing: border-box; }
@@ -462,7 +462,7 @@ body.show-bonus-labels .board-space:hover .bonus-label {
     --tile-size: clamp(14px, min(calc((100vh - 310px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
   }
   :root:has(.settings-panel) {
-    --tile-size: clamp(12px, min(calc((100vh - 455px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
+    --tile-size: clamp(12px, min(calc((100vh - 480px) / 15.6), calc((100vw - 52px) / 15.6)), 44px);
   }
   .coord-labels { margin-left: 20px; }
   .coord-labels-vert { width: 20px; }
