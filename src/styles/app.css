@@ -22,8 +22,7 @@
   --u: calc(var(--tile-size) / 33);
   --board-size: calc(var(--tile-size) * 15);
   --gap: calc(var(--tile-size) * 0.03);
-  --outline-1: calc(var(--tile-size) * 0.09);
-  --outline-2: calc(var(--tile-size) * 0.15);
+  --bonus-border: calc(var(--tile-size) * 0.09);
 
   font-family: 'Mulish', sans-serif;
   color: var(--text);
@@ -250,13 +249,30 @@ body.show-bonus-labels .board-space:hover .bonus-label {
   color: #f4b000;
 }
 
-/* Bonus overlay: show premium-square outline on tiles when enabled */
-.tiles.show-bonus-overlay .tile.on-4WS:not(.tentative) { box-shadow: inset 0 0 0 var(--outline-1) #5f3367, inset 0 0 0 var(--outline-2) rgba(0,0,0,0.18); }
-.tiles.show-bonus-overlay .tile.on-3WS:not(.tentative) { box-shadow: inset 0 0 0 var(--outline-1) #6b2125, inset 0 0 0 var(--outline-2) rgba(0,0,0,0.18); }
-.tiles.show-bonus-overlay .tile.on-2WS:not(.tentative) { box-shadow: inset 0 0 0 var(--outline-1) #a9545a, inset 0 0 0 var(--outline-2) rgba(0,0,0,0.18); }
-.tiles.show-bonus-overlay .tile.on-4LS:not(.tentative) { box-shadow: inset 0 0 0 var(--outline-1) #96729e, inset 0 0 0 var(--outline-2) rgba(0,0,0,0.18); }
-.tiles.show-bonus-overlay .tile.on-3LS:not(.tentative) { box-shadow: inset 0 0 0 var(--outline-1) #115d92, inset 0 0 0 var(--outline-2) rgba(0,0,0,0.18); }
-.tiles.show-bonus-overlay .tile.on-2LS:not(.tentative) { box-shadow: inset 0 0 0 var(--outline-1) #6dadc9, inset 0 0 0 var(--outline-2) rgba(0,0,0,0.18); }
+/* Bonus overlay: full-edge square border in the bonus color, no shadow */
+.tiles.show-bonus-overlay .tile.on-4WS:not(.tentative),
+.tiles.show-bonus-overlay .tile.on-3WS:not(.tentative),
+.tiles.show-bonus-overlay .tile.on-2WS:not(.tentative),
+.tiles.show-bonus-overlay .tile.on-4LS:not(.tentative),
+.tiles.show-bonus-overlay .tile.on-3LS:not(.tentative),
+.tiles.show-bonus-overlay .tile.on-2LS:not(.tentative) {
+  border: var(--bonus-border) solid currentColor;
+  border-radius: 0;
+}
+.tiles.show-bonus-overlay .tile.on-4WS:not(.tentative) { border-color: #5f3367; }
+.tiles.show-bonus-overlay .tile.on-3WS:not(.tentative) { border-color: #6b2125; }
+.tiles.show-bonus-overlay .tile.on-2WS:not(.tentative) { border-color: #a9545a; }
+.tiles.show-bonus-overlay .tile.on-4LS:not(.tentative) { border-color: #96729e; }
+.tiles.show-bonus-overlay .tile.on-3LS:not(.tentative) { border-color: #115d92; }
+.tiles.show-bonus-overlay .tile.on-2LS:not(.tentative) { border-color: #6dadc9; }
+.tiles.show-bonus-overlay .tile.on-4WS:not(.tentative) .point-value,
+.tiles.show-bonus-overlay .tile.on-3WS:not(.tentative) .point-value,
+.tiles.show-bonus-overlay .tile.on-2WS:not(.tentative) .point-value,
+.tiles.show-bonus-overlay .tile.on-4LS:not(.tentative) .point-value,
+.tiles.show-bonus-overlay .tile.on-3LS:not(.tentative) .point-value,
+.tiles.show-bonus-overlay .tile.on-2LS:not(.tentative) .point-value {
+  bottom: calc(var(--tile-size) * 0.12);
+}
 
 /* Controls below board */
 .controls {
