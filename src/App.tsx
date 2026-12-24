@@ -338,7 +338,7 @@ export default function App() {
                 </button>
               </div>
               <button
-                className={`icon-btn ${showSettings ? 'active' : ''}`}
+                className={`gear-btn ${showSettings ? 'active' : ''}`}
                 onClick={() => setShowSettings(s => !s)}
                 title="Settings"
                 aria-label="Settings"
@@ -422,10 +422,6 @@ export default function App() {
           <div className={`feedback ${status === 'correct' ? 'ok' : status === 'wrong' ? 'bad' : ''}`}>
             {feedback}
             {detail && <span className="detail">{detail}</span>}
-          </div>
-
-          <div className="hint-row">
-            Highlighted tiles are the play — add up the total score (including cross-words & bonuses). Press <kbd>Enter</kbd> to submit.
           </div>
         </div>
       </div>
