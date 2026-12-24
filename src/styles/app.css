@@ -22,7 +22,8 @@
   --u: calc(var(--tile-size) / 33);
   --board-size: calc(var(--tile-size) * 15);
   --gap: calc(var(--tile-size) * 0.03);
-  --bonus-border: calc(var(--tile-size) * 0.09);
+  --bonus-border: calc(var(--tile-size) * 0.13);
+  --bonus-border: round(nearest, calc(var(--tile-size) * 0.13), 1px);
 
   font-family: 'Mulish', sans-serif;
   color: var(--text);
@@ -271,7 +272,7 @@ body.show-bonus-labels .board-space:hover .bonus-label {
 .tiles.show-bonus-overlay .tile.on-4LS:not(.tentative) .point-value,
 .tiles.show-bonus-overlay .tile.on-3LS:not(.tentative) .point-value,
 .tiles.show-bonus-overlay .tile.on-2LS:not(.tentative) .point-value {
-  bottom: calc(var(--tile-size) * 0.12);
+  bottom: calc(var(--tile-size) * 0.16);
 }
 
 /* Controls below board */
